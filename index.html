@@ -272,7 +272,7 @@ const skills=[['HTML & CSS',90],['JavaScript',78],['React',70],['Python',72],['U
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slider=document.getElementById('slider');
 slider.innerHTML=T.map(([k,eb,t,line,shape],i)=>`<button type="button" class="tile" data-i="${i}">
-  <span class="ph ${shape}"><img src="photos/${k}.jpg" alt="" loading="lazy"></span>
+  <span class="ph ${shape}"><img src="photos/${k}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('/photos/','/')"></span>
   <span class="eyebrow">${esc(eb)}</span><span class="tt serif">${esc(t)}</span><span class="tl">${esc(line)}</span><span class="open">OPEN <svg width="28" height="10" viewBox="0 0 28 10"><path d="M0 5h26M22 1l4 4-4 4" stroke="currentColor" fill="none"/></svg></span></button>`).join('');
 const tiles=[...slider.children], fill=document.getElementById('barfill');
 const stepW=()=>tiles[1].offsetLeft-tiles[0].offsetLeft;
@@ -289,7 +289,7 @@ addEventListener('pointerup',()=>{if(dragX===null)return;dragX=null;slider.class
 const box=document.getElementById('sections');
 T.forEach(([k,eb,t],i)=>{
   const sec=document.createElement('section'); sec.className='item'+(i%2?' flip':''); sec.id='s-'+k; sec.setAttribute('aria-labelledby','h-'+k);
-  sec.innerHTML=`<div class="iph"><img src="photos/${k}.jpg" alt="" loading="lazy"></div><div class="ibody"><p class="eyebrow">${esc(eb)}</p><h2 id="h-${k}">${esc(t)}</h2><div class="ic"></div><a class="back" href="#explore">↑ BACK TO TILES</a></div>`;
+  sec.innerHTML=`<div class="iph"><img src="photos/${k}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('/photos/','/')"></div><div class="ibody"><p class="eyebrow">${esc(eb)}</p><h2 id="h-${k}">${esc(t)}</h2><div class="ic"></div><a class="back" href="#explore">↑ BACK TO TILES</a></div>`;
   const c=sec.querySelector('.ic'); c.appendChild(document.getElementById('t-'+k).content.cloneNode(true));
   c.querySelectorAll('[data-fill=likes]').forEach(o=>o.innerHTML=likes.map(l=>`<li>${esc(l)}</li>`).join(''));
   c.querySelectorAll('[data-fill=books]').forEach(o=>o.innerHTML=books.map(([b,a])=>`<li><b>${esc(b)}</b><span>${esc(a)}</span></li>`).join(''));
