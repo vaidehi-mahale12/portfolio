@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaidehi Mahale</title><meta name="description" content="Vaidehi Mahale — developer who loves brainstorming ideas, AI projects and building things that solve real problems.">
+<meta property="og:title" content="Vaidehi Mahale"><meta property="og:description" content="Portfolio of Vaidehi Mahale — projects, skills, journey and more."><meta property="og:image" content="thumb.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Allura&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, editorial, warm — a design atelier's portfolio
+   IDEA: a printed studio lookbook: big serif name, organic cut-outs, arches, botanical line drawings
+   PICTURE: Vaidehi's live avatar inside an organic blob, turning to watch the visitor
+   COLOUR and TYPE: linen cream, sage green, terracotta accent, brown ink; Cormorant Garamond for every heading, Jost spaced capitals, Allura signature
+   LAYOUT: hero (name left, blob right), then a row of sliding photo tiles that open a detail panel */
+:root{color-scheme:light;--bg:#f6f1e9;--linen:#ece4d7;--olive:#6f7559;--olive-d:#5c6249;--terra:#b56f4e;--ink:#3b332c;--mute:#7b7064;--line:#d8ccb9;--cream:#fbf8f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.eyebrow{font:400 12px Jost,sans-serif;letter-spacing:.24em;color:var(--terra);margin:0 0 12px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1px solid currentColor;font-size:12px;letter-spacing:.2em;text-decoration:none;background:transparent;color:inherit;cursor:pointer;font-family:Jost,sans-serif}
+.btn:hover{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.sprig{stroke:var(--terra);fill:none;stroke-width:1.1;stroke-linecap:round}
+nav .wrap{display:flex;align-items:center;gap:28px;height:96px}
+.mark{width:58px;height:58px;border:1px solid var(--terra);border-radius:50%;display:grid;place-items:center;flex:none}
+nav ul{display:flex;gap:clamp(18px,3vw,48px);list-style:none;margin:0 0 0 28px;padding:0;font-size:12px;letter-spacing:.2em}
+nav ul a{text-decoration:none;padding:12px 0}
+nav ul a:hover{color:var(--terra)}
+.cp{margin-left:auto;text-align:right;font-size:11px;letter-spacing:.2em;line-height:1.9}
+.cp span{display:block;border-bottom:1px solid var(--ink);width:60px;margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-bottom:40px;position:relative}
+h1{font:500 clamp(64px,9.5vw,128px)/.9 "Cormorant Garamond",Georgia,serif;color:var(--olive-d);margin:0 0 26px;letter-spacing:-.01em}
+.tagline{font-size:15px;letter-spacing:.2em;color:var(--terra);line-height:1.6;margin:0 0 16px}
+.hero p.lead{max-width:36ch;margin:0;font-size:16px}
+.sign{font:400 40px/1 Allura,cursive;color:var(--terra);margin-top:26px}
+.blobwrap{position:relative;justify-self:end;width:min(100%,560px);margin-right:4%}
+.blob{position:relative;aspect-ratio:560/600;background:var(--linen);border-radius:58% 42% 48% 52% / 46% 52% 48% 54%;overflow:hidden}
+.blob canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;mix-blend-mode:multiply;display:block}
+.blob .load{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute);transition:opacity .5s}
+.blobwrap svg.line{position:absolute;inset:-6% -8% -10% -14%;width:122%;height:116%;pointer-events:none}
+/* sliding tiles */
+.explore{padding-top:30px;padding-bottom:40px;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:26px 0 22px;flex-wrap:wrap}
+.shead h2{font:500 clamp(34px,3.8vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--olive-d)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--olive-d);background:transparent;color:var(--olive-d);font-size:18px;cursor:pointer}
+.arrows button:hover{background:var(--olive);color:var(--cream)}
+.arrows button:focus-visible,.tile:focus-visible,.x:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.slider{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none;cursor:grab}
+.slider::-webkit-scrollbar{display:none}
+.slider.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.tile{flex:0 0 clamp(230px,23vw,290px);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;user-select:none}
+.tile .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--linen);margin-bottom:12px}
+.tile .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;-webkit-user-drag:none}
+.tile:hover .ph img{transform:scale(1.04)}
+.ph.arch{border-radius:999px 999px 4px 4px}
+.ph.round{border-radius:28px}
+.ph.blob{border-radius:58% 42% 48% 52% / 40% 46% 54% 60%}
+.tile .eyebrow{margin:0;font-size:11px}
+.tt{font:500 30px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--olive-d)}
+.tl{font:italic 400 17px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--mute)}
+.open{font-size:11px;letter-spacing:.2em;display:flex;align-items:center;gap:10px;margin-top:4px;color:var(--ink)}
+.tile:hover .open{color:var(--terra)}
+.bar{height:2px;background:var(--line);margin-top:18px}.bar i{display:block;height:100%;width:20%;background:var(--olive);transition:width .2s}
+.hobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hobs div{background:var(--linen);padding:14px 16px;display:grid;gap:2px}
+.hobs b{font:500 21px 'Cormorant Garamond',serif;color:var(--olive-d)}.hobs span{font-size:14px;color:var(--mute)}
+@media(max-width:520px){.hobs{grid-template-columns:minmax(0,1fr)}}
+.shelf{list-style:none;margin:0;padding:0;counter-reset:b}
+.shelf li{counter-increment:b;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;column-gap:14px;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0}
+.certs li{grid-template-columns:2.4em minmax(0,1fr)!important;row-gap:2px}.certs li span{grid-column:2;font-size:15px}
+.shelf li::before{content:counter(b,decimal-leading-zero);font-size:11px;letter-spacing:.12em;color:var(--terra)}
+.shelf b{font:500 20px "Cormorant Garamond",serif}.shelf span{font:italic 16px "Cormorant Garamond",serif;color:var(--mute)}
+/* detail panel */
+.detail{scroll-margin-top:16px;padding-bottom:50px;animation:rise .45s ease}
+.detail[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.detail>.dwrap{background:var(--cream);border:1px solid var(--line)}
+.tile.on .ph{outline:2px solid var(--olive);outline-offset:4px}.tile.on .tt{color:var(--terra)}
+
+.dwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.dphoto{background:var(--olive);padding:28px;display:flex;align-items:center;justify-content:center}
+.dphoto img{width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 6px 6px;display:block}
+.dbody{padding:clamp(22px,3.4vw,44px)}
+.dtop{display:flex;justify-content:space-between;align-items:center}
+.dtop .eyebrow{margin:0}
+.x{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.dbody h2{font:500 clamp(36px,4vw,50px)/1 'Cormorant Garamond',Georgia,serif;margin:10px 0 18px;color:var(--olive-d)}
+.dbody p{margin:0 0 14px;color:var(--mute)}.dbody p.big{font:italic 400 22px/1.4 'Cormorant Garamond',serif;color:var(--ink)}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips em{font-style:normal;font-size:12px;border:1px solid var(--line);padding:3px 12px;border-radius:999px;color:var(--olive-d)}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pgroup{font-size:11px;letter-spacing:.24em;color:var(--terra);margin:22px 0 10px!important}.pgroup:first-child{margin-top:0!important}
+.plist.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.plist.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.plist{grid-template-columns:minmax(0,1fr)}}
+.plist>*{display:grid;gap:6px;align-content:start;background:var(--linen);padding:16px 18px;text-decoration:none}
+.plist a:hover{background:#e4d9c8}
+.plist b{font:500 21px "Cormorant Garamond",serif}.plist span{font-size:14px;color:var(--mute)}.plist small{font-size:11px;letter-spacing:.16em;color:var(--terra)}
+.skills{display:grid;gap:14px}
+.skill{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;align-items:center;gap:12px;font-size:15px}
+.sbar{height:6px;background:var(--linen);border-radius:9px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--olive)}
+.skill small{text-align:right;color:var(--mute)}
+.time{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.time li{position:relative;padding:0 0 20px 22px}.time li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--terra)}
+.time .yr{display:block;font-size:11px;letter-spacing:.2em;color:var(--terra);margin-bottom:2px}
+.time b{font:500 20px "Cormorant Garamond",serif;display:block}.time span{font-size:14px;color:var(--mute)}
+.likes{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;counter-reset:l}
+.likes li{counter-increment:l;break-inside:avoid;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0;font:italic 400 18px/1.3 "Cormorant Garamond",serif}
+.likes li::before{content:counter(l,decimal-leading-zero);font:400 11px Jost,sans-serif;letter-spacing:.12em;color:var(--terra);min-width:2em}
+.nowl{display:grid;gap:12px}.nowl div{background:var(--linen);padding:16px 18px;display:grid;gap:4px}.nowl small{font-size:11px;letter-spacing:.2em;color:var(--terra)}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:13px 0}
+.clist span{width:6em;font-size:13px;color:var(--mute)}.clist strong,.clist a{font-weight:400;font-size:17px;overflow-wrap:anywhere}
+.clist button{border:0;background:none;color:var(--terra);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+#sections{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 40px}
+.item{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.item.flip{grid-template-columns:minmax(0,1fr) 340px}
+.item.flip .iph{order:2}
+.iph{position:sticky;top:24px;width:100%;max-width:340px}
+.iph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:999px 999px 6px 6px}
+.item.flip .iph img{border-radius:28px}
+.item:nth-child(3n) .iph img{border-radius:58% 42% 48% 52% / 40% 46% 54% 60%}
+.ibody h2{font:500 clamp(38px,4.4vw,56px)/1 'Cormorant Garamond',Georgia,serif;margin:6px 0 20px;color:var(--olive-d)}
+.ibody p{margin:0 0 14px;color:var(--mute)}.ibody p.big{font:italic 400 22px/1.4 'Cormorant Garamond',serif;color:var(--ink)}
+.back{display:inline-block;margin-top:22px;font-size:11px;letter-spacing:.2em;text-decoration:none;color:var(--terra);padding:10px 0}
+.tile.on .ph{outline:2px solid var(--olive);outline-offset:4px}.tile.on .tt{color:var(--terra)}
+@media(max-width:860px){.item,.item.flip{grid-template-columns:minmax(0,1fr)}.item.flip .iph{order:0}.iph{position:static;max-width:260px}}
+.sgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.sgroups .pgroup{margin:0 0 8px!important}
+.sgroups .chips em{font-size:13px;padding:5px 12px;background:var(--cream)}
+@media(max-width:620px){.sgroups{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px 0 30px;font-size:12px;letter-spacing:.1em;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+  nav ul,.cp{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .blobwrap{justify-self:center;margin:0;order:-1;width:min(88%,440px)}
+  .dwrap{grid-template-columns:minmax(0,1fr);max-height:none}
+  .dbody{max-height:none;overflow:visible}
+  .dphoto{padding:18px}.dphoto img{max-width:150px}
+  .likes{columns:1}
+}
+@media(prefers-reduced-motion:reduce){html,.slider{scroll-behavior:auto}.tile .ph img{transition:none}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 40 60"><path d="M20 58 C20 40 20 22 21 4"/><path d="M20 46 C12 44 8 38 8 32 C14 34 19 39 20 46Z"/><path d="M21 40 C29 38 33 32 33 26 C27 28 22 33 21 40Z"/><path d="M20 32 C13 30 10 24 11 18 C16 21 20 26 20 32Z"/><path d="M21 25 C27 23 30 17 29 11 C24 14 21 19 21 25Z"/><path d="M21 15 C17 13 16 8 17 4 C20 7 21 11 21 15Z"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top" aria-label="Home"><svg width="26" height="38" class="sprig"><use href="#sprig"/></svg></a>
+  <ul><li><a href="#explore" data-open="1">WORK</a></li><li><a href="#explore" data-open="0">ABOUT</a></li><li><a href="#explore" data-open="9">CONTACT</a></li></ul>
+  
+</div></nav>
+
+<header id="top" class="wrap hero">
+  <div>
+    <h1>Vaidehi<br>Mahale</h1>
+    <p class="tagline">BUILD WITH CARE.<br>SHIP THINGS THAT LAST.</p>
+    <p class="lead">A developer crafting calm interfaces, small automations and interactive pieces that feel made by hand.</p>
+    
+  </div>
+  <div class="blobwrap">
+    <div class="blob"><canvas id="av" aria-label="Vaidehi's avatar, turning to look at your cursor"></canvas><div class="load" id="load">Loading…</div></div>
+    <svg class="line" viewBox="0 0 680 720" aria-hidden="true">
+      <path class="sprig" d="M60 700 C 160 640, 300 690, 420 650 S 640 520, 660 120"/>
+      <g class="sprig"><path d="M640 300 C 610 290 600 260 606 236 C 626 250 640 272 640 300Z"/><path d="M646 250 C 668 238 676 210 668 188 C 650 204 644 226 646 250Z"/><path d="M636 360 C 604 356 588 330 590 306 C 612 318 632 336 636 360Z"/><path d="M650 200 C 640 180 642 160 652 146 C 660 164 658 184 650 200Z"/><path d="M628 420 C 598 420 580 398 578 374 C 602 384 622 400 628 420Z"/></g>
+    </svg>
+  </div>
+</header>
+
+<section id="explore" class="wrap explore">
+  <div class="shead">
+    <div><p class="eyebrow">GET TO KNOW ME</p><h2>A little of everything</h2></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous tiles">←</button><button type="button" id="next" aria-label="Next tiles">→</button></div>
+  </div>
+  <div class="slider" id="slider"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</section>
+<div id="sections"></div>
+
+
+
+<template id="t-about">
+  <p class="big">I'm a curious, energetic person who's happiest with a fresh idea in hand and something new to learn.</p>
+  <p>I love brainstorming — turning a half-formed thought into a plan, then into something real. Most days you'll find me coding and solving DSA problems, because there's nothing quite like the click of a tricky problem finally making sense.</p>
+  <p>Away from the screen, I'm usually lost in a book or a playlist. I'm drawn to colour and to beautiful things, and I like my work to carry a little of that warmth too.</p>
+  <div class="chips"><em>Brainstorming</em><em>Coding &amp; DSA</em><em>Lifelong learner</em><em>Books</em><em>Music</em><em>Colour lover</em></div>
+</template>
+<template id="t-projects">
+  <p class="pgroup">PROJECTS</p>
+  <div class="plist three">
+    <a href="https://github.com/vaidehi-mahale12/cyclewise" target="_blank" rel="noopener"><b>CycleWise</b><span>An AI hormonal-health companion that adapts to your cycle phase — gentle in luteal, energised at ovulation, restful during menstruation.</span><small>Gemini · Health · View on GitHub ↗</small></a>
+    <a href="https://github.com/vaidehi-mahale12/society-basket" target="_blank" rel="noopener"><b>Society Basket</b><span>Monthly grocery pooling for housing societies: one bulk order on the 1st, with the savings credited to each flat's wallet.</span><small>Web app · Community · View on GitHub ↗</small></a>
+    <a href="https://github.com/vaidehi-mahale12" target="_blank" rel="noopener"><b>ASL Sign Recognition</b><span>Reads American Sign Language hand signs from a webcam in real time and turns them into text.</span><small>OpenCV · Computer vision · View on GitHub ↗</small></a>
+  </div>
+  <p class="pgroup">AI PROJECTS</p>
+  <div class="plist three">
+    <a href="https://github.com/vaidehi-mahale12/clip-agent" target="_blank" rel="noopener"><b>Clipping Agent</b><span>Turns long YouTube videos into ready-to-post Shorts — finds the best moments, cuts them and posts automatically.</span><small>Automation · YouTube · View on GitHub ↗</small></a>
+    <a href="https://github.com/vaidehi-mahale12/CONVERSATION-AI-RLHF-STYLE" target="_blank" rel="noopener"><b>Conversational Data System</b><span>Ask company data questions in plain English — it writes the SQL, runs it and shows the answer, with role-based access.</span><small>NL-to-SQL · RBAC · View on GitHub ↗</small></a>
+    <a href="https://github.com/vaidehi-mahale12/finsight-rag-flan-t5-tuned" target="_blank" rel="noopener"><b>FinSight</b><span>A RAG pipeline for querying financial and insurance documents.</span><small>LangChain · FAISS · View on GitHub ↗</small></a>
+  </div>
+  <a class="btn" href="https://github.com/vaidehi-mahale12" target="_blank" rel="noopener" style="margin-top:20px">VIEW ALL ON GITHUB ↗</a>
+</template>
+<template id="t-skills">
+  <p class="big">The tools I reach for when an idea needs building.</p>
+  <div class="sgroups"><div><p class="pgroup">LANGUAGES</p><div class="chips"><em>C++</em><em>C</em><em>Python</em><em>Java</em><em>SQL</em><em>C#</em><em>JavaScript</em></div></div><div><p class="pgroup">CORE CS</p><div class="chips"><em>Data Structures &amp; Algorithms</em><em>Object-Oriented Programming</em><em>Database Management Systems</em><em>Operating Systems</em><em>Problem solving</em></div></div><div><p class="pgroup">AI / ML</p><div class="chips"><em>LLMs</em><em>RAG</em><em>Vector Databases</em><em>Embeddings</em><em>Hugging Face</em><em>FAISS</em><em>Deep learning</em><em>Gemini API</em><em>NL-to-SQL</em></div></div><div><p class="pgroup">COMPUTER VISION & APPS</p><div class="chips"><em>OpenCV</em><em>Hand-sign recognition</em><em>Web apps</em><em>Android</em><em>Automation agents</em></div></div><div><p class="pgroup">FRAMEWORKS</p><div class="chips"><em>LangChain</em><em>LangGraph</em><em>Tailwind CSS</em><em>n8n</em><em>.NET</em><em>FireCrawl</em><em>MCP</em></div></div><div><p class="pgroup">TOOLS & DATABASES</p><div class="chips"><em>Git</em><em>GitHub</em><em>Docker</em><em>AWS</em><em>MySQL</em><em>Redis</em><em>ChromaDB</em><em>Pinecone</em><em>Vercel</em></div></div></div>
+</template>
+<template id="t-journey">
+  <ol class="time">
+    <li><small class="yr">2026</small><b>Internship — Soft Corner</b><span>Software development firm · Pune</span></li>
+    <li><small class="yr">2023 – 2027</small><b>Bachelor of Engineering</b><span>Pune Institute of Computer Technology (PICT) · Pune</span></li>
+    <li><small class="yr">2021 – 2023</small><b>Higher Secondary (Class 11–12)</b><span>G. D. Sawant Arts, Commerce &amp; Science College · Nashik</span></li>
+    <li><small class="yr">Until 2021</small><b>Schooling</b><span>St. Philomena Convent High School · Nashik Road</span></li>
+  </ol>
+</template>
+<template id="t-likes"><ol class="likes" data-fill="likes"></ol><p class="note">All 20 are Vaidehi's own.</p></template>
+<template id="t-books">
+  <p class="big">Give me a twisty mystery or a swoony rom-com and I'm gone for the night. A few books I keep coming back to:</p>
+  <ol class="shelf" data-fill="books"></ol>
+  <div class="nowl" style="margin-top:14px"><div><small>CURRENTLY READING</small><span><b style="font:500 20px 'Cormorant Garamond',serif;color:var(--olive-d)">Little White Lies</b> — Jennifer Lynn Barnes</span></div></div>
+  
+</template>
+<template id="t-certs">
+  <p class="big">Little milestones from my learning so far.</p>
+  <ol class="shelf certs" data-fill="certs"></ol>
+  
+</template>
+<template id="t-hobbies">
+  <p class="big">The things that keep me curious and calm away from the screen.</p>
+  <div class="hobs" data-fill="hobbies"></div>
+  
+</template>
+<template id="t-now">
+  <div class="nowl">
+    <div><small>BUILDING</small><span><b style="font:500 19px 'Cormorant Garamond',serif;color:var(--olive-d)">App Permission Risk Analyzer</b> — on-device Android permission auditing and risk-drift scoring.</span></div>
+    <div><small>LEARNING</small><span>Algorithmic trading.</span></div>
+    <div><small>LOOKING FOR</small><span>Internships and trainee developer roles.</span></div>
+  </div>
+</template>
+<template id="t-contact">
+  <ul class="clist">
+    <li><span>Email</span><a data-mail href="mailto:vaidehimahale12@gmail.com">vaidehimahale12@gmail.com</a><button type="button" class="copy">Copy</button></li>
+    <li><span>GitHub</span><a href="https://github.com/vaidehi-mahale12" target="_blank" rel="noopener">github.com/vaidehi-mahale12</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vaidehi-mahale-915593288/" target="_blank" rel="noopener">linkedin.com/in/vaidehi-mahale-915593288</a></li>
+    <li><span>Based in</span><strong>India</strong></li>
+  </ul>
+</template>
+
+<footer class="wrap"><span>© 2026 VAIDEHI MAHALE</span><span>MADE WITH CARE</span></footer>
+
+<script>
+{
+const T=[
+  ['about','ABOUT ME','Who I am','Energetic, curious, always learning.','arch'],
+  ['projects','FEATURED WORK','Projects','What I have built and am building.','round'],
+  ['skills','TOOLKIT','Skills','What I reach for, and how well.','blob'],
+  ['journey','THE STORY SO FAR','Journey','Where I have been learning.','arch'],
+  ['certs','ACHIEVEMENTS','Certificates','Courses and badges I have earned.','round'],
+  ['likes','LITTLE JOYS','20 things I like','The small stuff that makes a good day.','round'],
+  ['books','BETWEEN THE PAGES','Books','I love reading — here is my shelf.','blob'],
+  ['hobbies','OFF THE SCREEN','Hobbies','What I do when I am not coding.','round'],
+  ['now','THIS MONTH','Right now','What is on my desk lately.','arch'],
+  ['contact',"LET'S TALK",'Contact me','The quickest ways to reach me.','round']];
+const likes=['Thriller novels','Cracking DSA problems','Crafting','Handmade gifts','Sketching','Hip-hop & R&B','Beaches','White flowers','Window seats','Biryani','Cozy nights','Family game nights','Sudoku','Crazy Rich Asians','Pastel sunsets','Midnight dance parties','Late-night bug fixes','Shimmery colours','Succulent gardening','Shipping a working build'];
+const books=[['The Naturals','Jennifer Lynn Barnes'],['Truly Devious','Maureen Johnson'],['Check & Mate','Ali Hazelwood'],['The Rom-Commers','Katherine Center'],['Not Quite Dead Yet','Holly Jackson']];
+const certs=[['Deep Learning Specialization','DeepLearning.AI · Coursera · 2026'],['AWS Cloud Solutions Architect Professional Certificate','Amazon Web Services · Coursera · 2026'],['IBM Relational Database Administrator with GenAI','IBM · Coursera · 2026'],['An Introduction to Consumer Neuroscience & Neuromarketing','Copenhagen Business School · Coursera · 2025']];
+const hobbies=[['Reading','Thrillers and rom-coms, past midnight.'],['Sketching','Doodles whenever an idea strikes.'],['Music','Hip-hop and R&B, always loud.'],['Movies','Cozy movie nights, always.'],['Journaling','Thinking clearly on paper.'],['Dancing','Lights low, music loud.']];
+const skills=[['HTML & CSS',90],['JavaScript',78],['React',70],['Python',72],['UI design',80],['Automation',75],['Git & GitHub',82]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slider=document.getElementById('slider');
+slider.innerHTML=T.map(([k,eb,t,line,shape],i)=>`<button type="button" class="tile" data-i="${i}">
+  <span class="ph ${shape}"><img src="photos/${k}.jpg" alt="" loading="lazy"></span>
+  <span class="eyebrow">${esc(eb)}</span><span class="tt serif">${esc(t)}</span><span class="tl">${esc(line)}</span><span class="open">OPEN <svg width="28" height="10" viewBox="0 0 28 10"><path d="M0 5h26M22 1l4 4-4 4" stroke="currentColor" fill="none"/></svg></span></button>`).join('');
+const tiles=[...slider.children], fill=document.getElementById('barfill');
+const stepW=()=>tiles[1].offsetLeft-tiles[0].offsetLeft;
+document.getElementById('prev').onclick=()=>slider.scrollBy({left:-stepW()*2,behavior:'smooth'});
+document.getElementById('next').onclick=()=>slider.scrollBy({left:stepW()*2,behavior:'smooth'});
+const upd=()=>{const m=slider.scrollWidth-slider.clientWidth; fill.style.width=(m>0?Math.max(14,(slider.scrollLeft+slider.clientWidth)/slider.scrollWidth*100):100)+'%';};
+slider.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+// drag to slide on desktop
+let dragX=null,startL=0,moved=false;
+slider.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragX=e.clientX;startL=slider.scrollLeft;moved=false;slider.classList.add('drag');});
+addEventListener('pointermove',e=>{if(dragX===null)return;const d=e.clientX-dragX;if(Math.abs(d)>5)moved=true;slider.scrollLeft=startL-d;});
+addEventListener('pointerup',()=>{if(dragX===null)return;dragX=null;slider.classList.remove('drag');});
+// every section stacked down the page; tiles jump to them
+const box=document.getElementById('sections');
+T.forEach(([k,eb,t],i)=>{
+  const sec=document.createElement('section'); sec.className='item'+(i%2?' flip':''); sec.id='s-'+k; sec.setAttribute('aria-labelledby','h-'+k);
+  sec.innerHTML=`<div class="iph"><img src="photos/${k}.jpg" alt="" loading="lazy"></div><div class="ibody"><p class="eyebrow">${esc(eb)}</p><h2 id="h-${k}">${esc(t)}</h2><div class="ic"></div><a class="back" href="#explore">↑ BACK TO TILES</a></div>`;
+  const c=sec.querySelector('.ic'); c.appendChild(document.getElementById('t-'+k).content.cloneNode(true));
+  c.querySelectorAll('[data-fill=likes]').forEach(o=>o.innerHTML=likes.map(l=>`<li>${esc(l)}</li>`).join(''));
+  c.querySelectorAll('[data-fill=books]').forEach(o=>o.innerHTML=books.map(([b,a])=>`<li><b>${esc(b)}</b><span>${esc(a)}</span></li>`).join(''));
+  c.querySelectorAll('[data-fill=certs]').forEach(o=>o.innerHTML=certs.map(([n,i])=>`<li><b>${esc(n)}</b><span>${esc(i)}</span></li>`).join(''));
+  c.querySelectorAll('[data-fill=hobbies]').forEach(o=>o.innerHTML=hobbies.map(([n,d])=>`<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join(''));
+  c.querySelectorAll('[data-fill=skills]').forEach(o=>o.innerHTML=skills.map(([n,v])=>`<div class="skill"><span>${esc(n)}</span><div class="sbar"><i style="width:${v}%"></i></div><small>${v}%</small></div>`).join(''));
+  c.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('[data-mail]').textContent);b.textContent='Copied';}catch(e){b.textContent='Select to copy';}setTimeout(()=>b.textContent='Copy',1800);});
+  box.appendChild(sec);
+});
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const jump=i=>document.getElementById('s-'+T[i][0]).scrollIntoView({block:'start',behavior:smooth()});
+slider.addEventListener('click',e=>{const t=e.target.closest('.tile'); if(t&&!moved) jump(+t.dataset.i);});
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jump(+a.dataset.open);}));
+// highlight the tile of the section in view
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=T.findIndex(x=>'s-'+x[0]===en.target.id);tiles.forEach((t,j)=>t.classList.toggle('on',j===i));}}),{rootMargin:'-45% 0px -45% 0px'});
+box.querySelectorAll('.item').forEach(x=>io.observe(x));
+
+// ---------- avatar that follows the cursor ----------
+const FACE={x:263,y:141}, IDLE_MS=4000, NEAR=0.07;
+const cv=document.getElementById('av'), ctx=cv.getContext('2d');
+const load1=s=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Could not load '+s));i.src=s;});
+const load=async s=>{let e; for(let k=0;k<4;k++){try{return await load1(k?s+'?r='+k+'-'+Date.now():s);}catch(x){e=x; await new Promise(r=>setTimeout(r,600*(k+1)));}} throw e;};
+const ld=document.getElementById('load');
+let D, atl=[], ready, ptr=null, lastMove=-1e9, lastT=0, node=0, path=[], prog=0, goal=-1, dcache=null, dfrom=-1;
+const setPtr=(x,y)=>{ptr={x,y};lastMove=performance.now();};
+addEventListener('mousemove',e=>setPtr(e.clientX,e.clientY));
+addEventListener('touchstart',e=>{const t=e.touches[0];setPtr(t.clientX,t.clientY);},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];setPtr(t.clientX,t.clientY);},{passive:true});
+document.addEventListener('mouseleave',()=>{ptr=null;});
+const adiff=(a,b)=>{let d=Math.abs(a-b)%360; return d>180?360-d:d;};
+function bfs(src){const N=D.n,dist=new Int32Array(N).fill(1e9),prev=new Int32Array(N).fill(-1),q=[src];dist[src]=0;
+  for(let h=0;h<q.length;h++){const u=q[h];for(const v of D.adj[u]){if(!ready[v]||dist[v]<1e9)continue;dist[v]=dist[u]+1;prev[v]=u;q.push(v);}}return {dist,prev};}
+const routesFrom=n=>{if(dfrom!==n){dcache=bfs(n);dfrom=n;}return dcache;};
+function wantedNode(now){
+  if(!ptr||now-lastMove>IDLE_MS) return D.hub;
+  const r=cv.getBoundingClientRect(), k=r.width/cv.width;
+  const dx=ptr.x-(r.left+FACE.x*k), dy=ptr.y-(r.top+FACE.y*k);
+  if(Math.hypot(dx,dy)<Math.max(innerWidth,innerHeight)*NEAR) return D.hub;
+  const th=Math.atan2(-dy,dx)*180/Math.PI;
+  let best=Infinity; D.ang.forEach(a=>{best=Math.min(best,adiff(a,th));});
+  const R=routesFrom(path.length&&prog>0.5?path[0]:node);
+  let bi=D.L[0],bd=Infinity;
+  D.ang.forEach((a,i)=>{if(adiff(a,th)<=best+5){const f=D.L[i],d=R.dist[f];if(d<bd){bd=d;bi=f;}}});
+  return bi;
+}
+function step(dt,now){
+  const g=wantedNode(now);
+  if(g!==goal){goal=g; if(path.length&&prog>0.5) node=path[0]; prog=0;
+    const R=routesFrom(node); path=[]; if(R.dist[goal]<1e9){for(let v=goal;v!==node&&v>=0;v=R.prev[v]) path.push(v); path.reverse();}}
+  if(!path.length){prog=0;return;}
+  prog+=dt*Math.min(150,30+path.length*2.6);
+  while(prog>=1&&path.length){node=path.shift();prog-=1;}
+  if(!path.length) prog=0;
+}
+function drawFrame(i,a){const j=i%D.per,c=j%D.cols,r=Math.floor(j/D.cols);ctx.globalAlpha=a;ctx.drawImage(atl[Math.floor(i/D.per)],c*D.pw,r*D.ph,D.pw,D.ph,0,0,D.pw,D.ph);ctx.globalAlpha=1;}
+function loop(now){
+  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now; step(dt,now);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); drawFrame(node,1);
+  if(path.length&&prog>0.001&&ready[path[0]]) drawFrame(path[0],prog);
+  requestAnimationFrame(loop);
+}
+(async()=>{ try{
+  const r=await fetch('frames.json',{cache:'no-store'}); if(!r.ok) throw new Error('Could not load frames.json'); D=await r.json();
+  ready=new Uint8Array(D.n); cv.width=D.pw; cv.height=D.ph; node=goal=D.hub;
+  let started=false;
+  const one=async i=>{atl[i]=await load(`atlas${i}.webp`); for(let k=i*D.per;k<Math.min(D.n,(i+1)*D.per);k++) ready[k]=1;
+    if(!started&&ready[D.hub]){started=true;ld.style.opacity=0;setTimeout(()=>ld.remove(),500);requestAnimationFrame(t=>{lastT=t;loop(t);});}};
+  const first=Math.floor(D.hub/D.per);
+  await one(first);
+  const queue=Array.from({length:D.atlases},(_,i)=>i).filter(i=>i!==first);
+  const worker=async()=>{while(queue.length) await one(queue.shift());};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+ } catch(e){ ld.style.opacity=1; ld.textContent=e.message+' — please reload.'; }
+})();
+}
+</script>
+</body></html>
